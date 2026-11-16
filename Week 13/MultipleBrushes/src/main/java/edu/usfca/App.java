@@ -18,9 +18,7 @@ public class App extends PApplet {
     public void settings() {
         size(800, 600);
         keyMap.put('1', BrushMode.CUSTOM);
-        keyMap.put('2', BrushMode.STACK);
-        keyMap.put('3', BrushMode.RING);
-        keyMap.put('4', BrushMode.RAINBOW);
+        // ... add remaining BrushModes to the character map here
     }
 
     @Override
@@ -49,9 +47,10 @@ public class App extends PApplet {
             u.display();
         }
 
+        // applies the mode based on the character map
         if (keyPressed && keyMap.containsKey(key)) {
             mode = keyMap.get(key);
+            // System.out.println(mode); // verify keyboard input
         }
-        // System.out.println(mode); // verify keyboard input
     }
 }

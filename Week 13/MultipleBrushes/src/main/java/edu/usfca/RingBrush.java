@@ -1,3 +1,4 @@
+// Everett's brush
 package edu.usfca;
 
 import processing.core.PApplet;
