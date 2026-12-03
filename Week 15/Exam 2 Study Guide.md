@@ -1,107 +1,105 @@
-The following Java topics will be covered on the final exam. Practice problems are included for parts 1, 2, 7, and 8. Review Quizzes 1–10 and Exam 1 as well.
+1. Identify the components of each method signature.
 
-## Part 1
-* **Primitive data types:**
-  * `int`, `long`; `float`, `double`; `boolean`; `String`
-* **Printline statements:**
-  * `System.out.println` syntax.
-* **Arithmetic:**
-  * Addition, subtraction, multiplication, division (with floating points).
-  * Integer division. Modulus operator.
-* **Boolean operators:**
-  * Relational operators for equality, inequality, (strictly) greater than, (strictly) less than.
-  * Logical operators for AND, OR, NOT.
-* **Conditional branching:**
-  * `if`, `else if`, `else`
+If you see a return type instead of a visibility keyword {public, protected, private}, then the method's visibility is 'default'. It is visible from its own class, and from other classes in the same package.
 
-> **Practice problem:** For booleans `p` and `q`, demonstrate that `!(p && q) == !p || !q`. This equality is known as De Morgan's law. *(Hint: Since `p` and `q` are either `true` or `false`, there are only four combinations of `p` and `q`. You can write the solution on paper.)*
+[visibility?] [return type] [function name] ( [first argument type] [first argument name], ...) 
 
----
+    public int countVowels(String text)
 
-## Part 2
-* **Conditional looping:**
-  * `while` loop — uses a boolean condition.
-  * `for` loop — initializer, boolean condition, update statement.
-* **Accumulating state in a loop:**
-  * Summing up integers.
-  * Counting characters in a word.
-  * Generating a sequence of integers, like the hailstone numbers.
+    public boolean isLeapYear(int year)
 
-> **Practice problem:** Find the prime factors of a large integer. *(Hint: The largest possible factor of an integer `n` is `Math.sqrt(n)`. No need to search beyond that point.)*
+    public double totalWithTax(double subtotal, double taxRate)
 
----
+    String[] splitSentence(String sentence, char delimiter)
 
-## Part 3
-* **Method signatures:**
-  * Visibility, return type, parameter list.
-  * Parameters are separated by commas; each defines a variable with a type and a name.
-  * `return` keyword.
-* **Method calls:**
-  * Method calls with literal arguments.
-  * Method calls with primitive arguments.
-  * Method calls with object arguments.
-* **Variable scope:**
-  * Local variables are defined in a block, like an `if` or a `for` statement.
-  * Local variables can also be defined in a method.
-  * Local variables are inaccessible outside of the scope (in curly braces `{}`) they're in.
+    public static void resetCounter()
 
----
+    int findMax(int[] numbers)
 
-## Part 4
-* **Array usage:**
-  * Initializing an array with a size `[]`, or with an array literal `{}`.
-  * Indexing into an array.
-  * Getting the array's size.
-  * Handling an `ArrayIndexOutOfBoundsException` within a `try-catch` block.
-* **Passing arrays to methods:**
-  * Finding a target value in an array.
-  * Identify cases of array mutation, where the state of an array changes in the caller.
-  * Why are the values of primitive parameters not mutable?
+    boolean hasPermission(String userId, boolean isAdmin)
 
----
+    public int[] getEvenNumbers(int[] values)
 
-## Part 5
-* **`ArrayList<Type>` usage:**
-  * Instantiating objects with the `new` keyword.
-  * Adding entries to an array.
-* **String methods:**
-  * `length()`, the length of the string in characters.
-  * `charAt(int)`, the character at an index of the string.
-  * `indexOf(char)`, the first index at which a given character appears.
+    void sendNotification(String recipient, String message)
 
----
+2. To complete Worksheet 2, you will define `int compareTo(Pet that)` as an instance method of Pet, which compares two `Pet` objects. For example, we can write:
 
-## Part 6
-* **Custom classes:**
-  * Define class fields.
-  * Instantiate an object of the class using the `new` keyword.
-  * Write a constructor method with appropriate parameters.
-* **Reference variables:**
-  * Object variables are references, like names.
-  * Each instance of an object has its own state.
-  * Two variables can each point to the same object instance.
-  * Object instances are "garbage collected" by Java when there is no reference to them.
+    Pet mochi = new Pet("cat", 2.5);
+    Pet trouble = new Pet("cat", 1.5);
 
----
+    mochi.compareTo(trouble); 
 
-## Part 7
-* **Custom instance methods:*** **Custom instance methods:**
-  * Write a getter and a setter.
-  * Change the fields of your class from `public` visibility, so they can't be tampered with.
-  * Write a `toString()` method, overriding the `Object` class method.
-* **Data validation:**
-  * In the entry point class, write an `isValid()` method to check if the age of a `Pet` is negative.
-  * Rewrite the `isValid()` method as an instance method of `Pet`.
-  * Modify the constructor of `Pet` to prevent negative age from being assigned.
+Write out the steps of the comparison procedure explicitly. First, we check the species:
 
-> **Practice problem:** Add an instance method to `Pet`, `public boolean isValid()`, that returns `true` only if `age >= 0`. Update the `Pet` constructor so that if a negative age is passed, `age` either defaults to `0` or throws an `IllegalArgumentException`. What other forms of validation would you need to perform?
+    mochi.species.compareTo(            );
 
----
+But mochi.species is "cat", and so is trouble.species. So this comparison returns 0, and we move on to their ages.
 
-## Part 8
-* **Define an `enum` type:**
-  * What species of `Pet` does your veterinarian accept? Write down three to five kinds.
-* **Multiple object instances can share one reference variable:**
-  * Pass the same `PApplet` to multiple `Brush` instances occupying the same canvas.
+    if (                ) {
+        return -1;
+    } else if (            ) {
+        return 0;
+    } else {
+        return 1;
+    }
 
-> **Practice problem:** Add a `Species` field and a `Shelter` reference to your `Pet` class. If each shelter can hold five pets, and there are three shelters, how many pets can your world accommodate in shelters?
+Now we see that mochi.age is greater than trouble.age, so the comparison returns 1.
+
+Finally, we want to write `compareTo` as an instance method of `mochi`. So wherever we refer to `mochi`, we can write `this` instead. What should we write instead of `trouble`?
+
+class Pet implements Comparable<Pet> {
+    // (after Pet fields and other methods)
+
+    public int compareTo(Pet        ) {
+        int bySpecies = this.species.compareTo(         );
+        if (bySpecies == 0) {
+            
+            if (                    ) {
+                return -1;
+            } else if (                 ) {
+                return 0;
+            } else {
+                return 1;
+            }
+        }
+        else {
+            return bySpecies;
+        }
+    }
+}
+
+3. Write a method to generate all unique three-letter sequences of nucleotides {A, T, C, G}, without repetition. 
+
+Your genetic information is encoded in twenty-three chromosomes by extremely long strings of information consisting of four possible nucleotides, named {A, T, C, G}. In the process of protein synthesis, nucleotides are interpreted in sequences of three, known as codons. Each of these sixty-four codons represents either an amino acid or a stop signal.
+
+3a. Write all four bases as a String array using either curly braces `{}` or `new String[]{}` syntax. 
+
+String[] bases = 
+
+3b. Write code to generate a codon, given three indexes. Each index is in the range 0 - 3. Use the array of bases to look up the corresponding nucleotide.
+
+String makeCodon(int first, int second, int third) {
+	
+}
+
+3c. Generate each codon using a triply nested loop. Pass the three indices to makeCodon, and append your result to the ArrayList of codons:
+
+ArrayList<String> codons = new ArrayList<>();
+for (				) {
+	for (				) {
+		for (				) {
+			
+
+		}
+	}
+}
+
+3d. TAG, TAA, and TGA are the three stop codons, corresponding to the end of a protein expressed as a sequence of amino acids. Write a method which returns true if given a stop codon, and false otherwise.
+
+boolean isStopCodon(String codon) {
+
+
+
+
+
+}
