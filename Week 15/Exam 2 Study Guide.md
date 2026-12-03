@@ -104,3 +104,18 @@ boolean isStopCodon(String codon) {
 
 }
 ```
+
+---
+
+4. For booleans `p` and `q`, demonstrate that `!(p && q) == !p || !q`. This equality is known as De Morgan's law. *(Hint: Since `p` and `q` are either `true` or `false`, there are only four combinations of `p` and `q`. You can write the solution on paper.)*
+
+
+5. Find the prime factors of a large integer. Write a for loop that tests the divisibility of your integer by each number. As you go, divide out each factor in turn; this will guarantee the factors are prime. *(Hint: The largest possible factor of an integer `n` is `Math.sqrt(n)`.)*
+
+
+6. Add an instance method to `Pet`, `public boolean isValid()`, that returns `true` only if `age >= 0`. Modify the `Pet` constructor so that if a negative age is passed, `age` either defaults to `0` or throws an `IllegalArgumentException`.
+
+
+7. Add a `Species species` field and a `Shelter shelter` field to your `Pet` class. The `Species` enumeration should hold at least {CAT, DOG, BIRD}, and the `Shelter` should check an `ArrayList<Species> acceptedSpecies` to only accept pets of certain species.
+
+Write a method of `Pet` that tries to assign a `Shelter`, which updates the `shelter` field only if this `Pet` is accepted at that shelter.

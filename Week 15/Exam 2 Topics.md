@@ -14,7 +14,6 @@ The following Java topics will be covered on the final exam. Practice problems a
 * **Conditional branching:**
   * `if`, `else if`, `else`
 
-> **Practice problem:** For booleans `p` and `q`, demonstrate that `!(p && q) == !p || !q`. This equality is known as De Morgan's law. *(Hint: Since `p` and `q` are either `true` or `false`, there are only four combinations of `p` and `q`. You can write the solution on paper.)*
 
 ---
 
@@ -26,8 +25,6 @@ The following Java topics will be covered on the final exam. Practice problems a
   * Summing up integers.
   * Counting characters in a word.
   * Generating a sequence of integers, like the hailstone numbers.
-
-> **Practice problem:** Find the prime factors of a large integer. *(Hint: The largest possible factor of an integer `n` is `Math.sqrt(n)`. No need to search beyond that point.)*
 
 ---
 
@@ -94,8 +91,6 @@ The following Java topics will be covered on the final exam. Practice problems a
   * Rewrite the `isValid()` method as an instance method of `Pet`.
   * Modify the constructor of `Pet` to prevent negative age from being assigned.
 
-> **Practice problem:** Add an instance method to `Pet`, `public boolean isValid()`, that returns `true` only if `age >= 0`. Update the `Pet` constructor so that if a negative age is passed, `age` either defaults to `0` or throws an `IllegalArgumentException`. What other forms of validation would you need to perform?
-
 ---
 
 ## Part 8
@@ -103,5 +98,3 @@ The following Java topics will be covered on the final exam. Practice problems a
   * What species of `Pet` does your veterinarian accept? Write down three to five kinds.
 * **Multiple object instances can share one reference variable:**
   * Pass the same `PApplet` to multiple `Brush` instances occupying the same canvas.
-
-> **Practice problem:** Add a `Species` field and a `Shelter` reference to your `Pet` class. If each shelter can hold five pets, and there are three shelters, how many pets can your world accommodate in shelters?
